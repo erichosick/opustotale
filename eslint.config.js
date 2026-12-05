@@ -40,6 +40,7 @@ import nodePath from 'node:path';
 import {
   fileURLToPath,
 } from 'node:url';
+import tseslint from 'typescript-eslint';
 
 /* eslint-disable jsdoc/require-jsdoc -- config helpers are local. */
 
@@ -85,7 +86,15 @@ const ignoreFromNestedGitignore = (
   return { ignores, name: `Imported ${gitignorePath} patterns` };
 };
 
-const jsFiles = ['**/*.js', '**/*.cjs', '**/*.mjs'];
+const jsFiles = [
+  '**/*.js',
+  '**/*.cjs',
+  '**/*.mjs',
+  '**/*.ts',
+  '**/*.mts',
+  '**/*.cts',
+  '**/*.tsx',
+];
 const jsonFiles = ['**/*.json', '**/*.json5', '**/*.jsonc'];
 const ymlFiles = ['**/*.yaml', '**/*.yml'];
 const tomlFiles = ['**/*.toml'];
@@ -110,10 +119,21 @@ export default defineConfig([
     files: jsFiles,
   },
   {
+    extends: [tseslint.configs.recommendedTypeChecked],
+    files: jsFiles,
+  },
+  {
     files: jsFiles,
     languageOptions: {
-      sourceType: 'module',
+      parserOptions: {
+        projectService: true,
+        sourceType: 'module',
+      },
     },
+  },
+  {
+    extends: [tseslint.configs.disableTypeChecked],
+    files: ['**/*.js', '**/*.cjs', '**/*.mjs'],
   },
 
   {
@@ -264,6 +284,25 @@ export default defineConfig([
       }],
       '@stylistic/quotes': ['error', 'single'],
       '@stylistic/semi': ['error', 'always'],
+    },
+  },
+  {
+    // TypeScript reports an import it cannot resolve, and the rule reads a
+    // package named with a .js ending, such as decimal.js, as a file.
+    files: ['**/*.ts', '**/*.tsx'],
+    rules: {
+      'n/no-missing-import': 'off',
+    },
+  },
+  {
+    // A kind's pattern is rendered from the codex as one regular expression
+    // literal: it names control characters and ranges by code point, and no
+    // formatter splits it across lines.
+    files: ['components/*/ts/lib/src/kinds/*.ts'],
+    rules: {
+      '@stylistic/max-len': 'off',
+      'no-control-regex': 'off',
+      'regexp/no-obscure-range': 'off',
     },
   },
 

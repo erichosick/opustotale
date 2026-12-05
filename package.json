@@ -18,8 +18,8 @@
     "release:dryrun": "pnpm run git:haschanges && pnpm -r run release:dryrun && commit-and-tag-version --dry-run",
     "build": "pnpm -r run build",
     "lint": "lint-staged",
-    "lint:all": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:all": "eslint . --cache",
+    "lint:fix": "eslint . --fix --cache"
   },
   "devDependencies": {
     "@commitlint/cli": "20.4.1",
@@ -46,7 +46,9 @@
     "eslint-plugin-yml": "3.2.1",
     "husky": "9.1.7",
     "lint-staged": "16.4.0",
-    "only-allow": "1.2.2"
+    "only-allow": "1.2.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.71.0"
   },
   "lint-staged": {
     "*.{js,cjs,mjs,json,json5,jsonc,yaml,yml,toml,css}": "eslint --max-warnings 0 --no-warn-ignored"
