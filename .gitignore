@@ -4,9 +4,12 @@ node_modules/
 # Build outputs
 dist/
 build/
+target/
 out/
 release/
 .build/
+.gradle/
+.kotlin/
 
 # Environment files
 .env
@@ -33,3 +36,6 @@ coverage/
 # Temporary
 tmp/
 temp/
+
+# ESLint cache
+.eslintcache

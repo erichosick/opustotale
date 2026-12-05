@@ -30,3 +30,4 @@ stats-cache.json
 scheduled_tasks.lock
 settings.local.json
 /skills/synced/
+/skills/.trash/
